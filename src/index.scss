@@ -1,87 +1,49 @@
-@import './variables.module.scss';
-body {
-  margin: 0px;
-  padding-top: 0px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background-color: $main;
-  color: #111111;
-  font-family: 'Gabriela', serif;
+@each $subset, $range in (latin: "U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF", latin-ext: "U+0100-024F", cyrillic: "U+0400-052F,U+2116") {
+    @font-face {
+        font-family: "Manrope Variable";
+        font-weight: 200 800;
+        font-display: swap;
+        src: url("./fonts/manrope-#{$subset}-wght-normal.woff2") format("woff2");
+        unicode-range: #{$range};
+    }
+    @font-face {
+        font-family: "Cormorant Garamond";
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+        src: url("./fonts/cormorant-garamond-#{$subset}-500-italic.woff2") format("woff2");
+        unicode-range: #{$range};
+    }
 }
-
-div{
-  display: flex;
-}
-
-section{
-  display: flex;
-}
-
-.g-container{
-  margin: 0 auto;
-  width: 1200px;
-  padding: 0px 25px;
-  flex-direction: column;
-  position: relative;
-}
-
-.g-wrapperScreens{
-  width: 100%;
-  flex-direction: column;
-}
-
-p{
-  margin: 0;
-}
-
-* { 
-  -moz-box-sizing: border-box; 
-  -webkit-box-sizing: border-box; 
-   box-sizing: border-box; 
-}
-
-// .eWjCzc{
-//   background-color: rgba(103,58,183, 1);
-//   color: $yellow;
-// }
-
-// .jhmYzC{
-//   background-color: white;
-// }
-
-.rec.rec-arrow {
-  color: $white;
-  background-color: rgba(201, 159, 98, .5);
-}
-
-.rec.rec-arrow:focus:enabled {
-  color: $white;
-  background-color: rgba(201, 159, 98, .5);
-}
-.rec.rec-arrow:focus:hover {
-  color: $white;
-  background-color: rgba(201, 159, 98, 1);
-}
-.rec.rec-arrow:disabled {
-  visibility: hidden;
-}
-.rec-carousel-item:focus {
-  outline: none;
-  box-shadow: inset 0 0 1px 1px lightgrey;
-}
-.rec.rec-dot{
-  background-color: $yellow;
-}
-.rec.rec-dot.rec-dot_active{
-  width: 10px;
-  height: 10px;
-  box-shadow: 0 0 1px 3px $white;
-  background-color: #fff;
-} 
-
-@media only screen and (max-width: 500px) {
-  .rec.rec-arrow {
-    display: none;
-  }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; font: 500 17px/1.65 "Manrope Variable", Arial, sans-serif; background: #faf6f2; color: #281e24; }
+h1,h2,h3,h4,p,figure,blockquote { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button,input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; padding: 0; }
+button:disabled { opacity: .7; cursor: wait; }
+:focus-visible { outline: 3px solid #ca7287; outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+em { font: italic 500 1.18em/.92 "Cormorant Garamond", Georgia, serif; color: var(--accent, #913b51); letter-spacing: -.045em; }
+h2 { font-size: clamp(40px, 4.65vw, 72px); letter-spacing: -.055em; font-weight: 600; line-height: 1.08; margin-bottom: 30px; text-wrap: balance; }
+.wrap, .g-container { width: min(87%, 1260px); margin-inline: auto; }
+.space { padding-block: clamp(72px, 8vw, 124px); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8%; align-items: center; }
+.label { font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 24px; display: flex; align-items: center; gap: 13px; color: var(--accent, #913b51); }
+.label::before { content: ""; height: 1px; width: 36px; background: currentColor; }
+.action, .inline, .outline { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; gap: 16px; }
+.action, .outline { border-radius: 40px; }
+.action { background: #ffb6b8; color: #2e101a; padding: 19px 28px; font-size: 16px; }
+.action:hover { background: #ffd1cf; }
+.inline { color: var(--accent, #913b51); border-bottom: 1px solid; padding-bottom: 4px; font-size: 16px; }
+.inline:hover { opacity: .78; }
+@media(max-width: 800px) {
+    body { font-size: 16px; }
+    .wrap,.g-container { width: 89%; }
+    .split { grid-template-columns: minmax(0,1fr); gap: 36px; }
+    .label { font-size: 10px; letter-spacing: .12em; margin-bottom: 18px; }
+    .action { padding: 17px 18px; font-size: 14px; gap: 8px; }
+    h2 { margin-bottom: 20px; }
 }

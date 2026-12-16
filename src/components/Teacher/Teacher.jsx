@@ -1,53 +1,18 @@
-import React from "react";
-import TitleBlock from "../TitleBlock/TitleBlock";
-import classes from './Teacher.module.scss'
-import teacher from '../../img/teacher.svg'
-import bg from '../../img/backgroundNota.svg'
-import checkMark from '../../img/checkMark.svg'
+import teacher from "../../img/teacher.webp";
+import { Arrow, signup } from "../Common";
 
-const Teacher = () => {
-    return(
-        <section className={classes.teacher} id = 'BlockToScrollTeacher'>
-            <div className="g-container">
-                <TitleBlock title = {'преподаватель'}/>
-                <div className={classes.teacher__wrapper}>
-                    <img src={bg} alt='background' className={classes.teacher__wrapper_bg}/>
-                    <h3 className={classes.teacher__wrapper_title}>Галина</h3>
-                    <div className={classes.teacher__wrapper__block}>
-                        <div className={classes.teacher__wrapper__block__text}>
-                            <div className={classes.teacher__wrapper__block__text__wrapper}>
-                                <img src={checkMark} className = {classes.teacher__wrapper__block__text__wrapper_img} alt = 'Check mark'/>
-                                <p>Преподаватель вокала и театра</p>
-                            </div>
-                            <div className={classes.teacher__wrapper__block__text__wrapper}>
-                                <img src={checkMark} className = {classes.teacher__wrapper__block__text__wrapper_img} alt = 'Check mark'/>
-                                <p>5+ лет опыта работы</p>
-                            </div>
-                            <div className={classes.teacher__wrapper__block__text__wrapper}>
-                                <img src={checkMark} className = {classes.teacher__wrapper__block__text__wrapper_img} alt = 'Check mark'/>
-                                <p>Режиссер и постановщик спектаклей</p>
-                            </div>
-                            <div className={classes.teacher__wrapper__block__text__wrapper}>
-                                <img src={checkMark} className = {classes.teacher__wrapper__block__text__wrapper_img} alt = 'Check mark'/>
-                                <p>Более 18 лет поет на сцене</p>
-                            </div>
-                            <div className={classes.teacher__wrapper__block__text__wrapper}>
-                                <img src={checkMark} className = {classes.teacher__wrapper__block__text__wrapper_img} alt = 'Check mark'/>
-                                <p>Индивидуальный подход в обучении</p>
-                            </div>
-                            <div className={classes.teacher__wrapper__block__text__wrapper}>
-                                <img src={checkMark} className = {classes.teacher__wrapper__block__text__wrapper_img} alt = 'Check mark'/>
-                                <p>Победитель многих международных конкурсов</p>
-                            </div>
-                        </div>
-                        <div style={{position: 'relative'}}>
-                            <img src = {teacher} alt = {'Halina teacher'} className={classes.teacher__wrapper__block_img}/>
-                        </div>
-                    </div>
-                </div>
+export default function Teacher() {
+    return <section id="BlockToScrollTeacher" className="teacher">
+        <div className="wrap split space">
+            <div>
+                <p className="label">Преподаватель вокала</p>
+                <h2>Галина</h2>
+                <p>Галина поёт на сцене больше 18 лет и побеждала на международных конкурсах. На занятиях она помогает ученикам найти свой тембр и подготовиться к выступлениям.</p>
+                <p>Начать можно с одной песни. Вместе вы подберёте тональность, разберёте сложные места и попробуете разные варианты исполнения.</p>
+                <div className="stats"><span><b>18+</b> лет на сцене</span><span><b>10+</b> лет преподавания</span></div>
+                <a href={signup} className="inline">Записаться к Галине <Arrow angle={-45}/></a>
             </div>
-        </section>
-    )
+            <img src={teacher} alt="Галина за фортепиано" loading="lazy"/>
+        </div>
+    </section>;
 }
-
-export default Teacher

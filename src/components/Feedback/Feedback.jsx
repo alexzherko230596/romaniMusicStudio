@@ -1,39 +1,28 @@
-import React from "react";
-import ItemFeedback from "../ItemFeedback/ItemFeedback";
-import TitleBlock from "../TitleBlock/TitleBlock";
-import classes from './Feedback.module.scss'
-import Carousel from '@itseasy21/react-elastic-carousel';
-import dataFeedback from "../ItemFeedback/dataFeedback";
-import MobileFeedbackList from "../ItemFeedback/MobileFeedbackList";
+import { useState } from "react";
+import reviews from "../ItemFeedback/dataFeedback";
+import { Arrow } from "../Common";
 
-
-const Feedback = () => {
-    return(
-        <section className={classes.feedback} id = 'BlockToScrollFeedbacks'>
-            <div className="g-container">
-                <TitleBlock title = {'Отзывы'}/>
-                <div  className={classes.feedback__wrapper}>
-                    <ItemFeedback />
-                    <div className={classes.feedback__wrapper_blur}/>
-                </div>
-                
-                <div className={classes.feedback__mobile}>
-                    <Carousel>
-                        {dataFeedback.map((item) =>
-                            <MobileFeedbackList
-                                key={item.id}
-                                name={item.name}
-                                text = {item.text}
-                                inst = {item.instagram}
-                                facebook = {item.facebook}
-                                img = {item.image}
-                                alt = {item.alt}
-                            />)}
-                    </Carousel>
-                </div>
-            </div>
-        </section>
-    )
+export default function Feedback() {
+    const [index, setIndex] = useState(0);
+    const review = reviews[index];
+    const move = step => setIndex(i => (i + step + reviews.length) % reviews.length);
+    return <section id="BlockToScrollFeedbacks" className="reviews">
+        <div className="wrap space">
+            <p className="label">Отзывы учеников</p>
+            <h2>О занятиях <em>в Romani</em></h2>
+            <figure aria-live="polite">
+                <blockquote>{review.text}</blockquote>
+                <figcaption>
+                    <a href={review.instagram || review.facebook} target="_blank" rel="noreferrer">
+                        <img src={review.image} alt="" loading="lazy"/>{review.name} ↗
+                    </a>
+                    <div className="pager">
+                        <button aria-label="Предыдущий отзыв" onClick={() => move(-1)}><Arrow angle={180}/></button>
+                        <span>{index + 1} / {reviews.length}</span>
+                        <button aria-label="Следующий отзыв" onClick={() => move(1)}><Arrow/></button>
+                    </div>
+                </figcaption>
+            </figure>
+        </div>
+    </section>;
 }
-
-export default Feedback

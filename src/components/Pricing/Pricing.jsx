@@ -1,182 +1,61 @@
 import React, { useState } from "react";
-import TitleBlock from "../TitleBlock/TitleBlock";
-import classes from './Pricing.module.scss'
+import { Arrow, signup } from "../Common";
+import styles from "./Pricing.module.scss";
 
-const Pricing = () => {
+const plans = [
+    { label: "Взрослые", trial: 90, trialTime: "45", minutes: 50, single: 140, packs: [500, 690, 840] },
+    { label: "Дети", trial: 80, trialTime: "30–45", minutes: 45, single: 120, packs: [420, 600, 760] },
+    { label: "Вокал DUO", minutes: 50, single: 90, packs: [340, 480, 600], duo: true },
+];
 
-    const [activeTab, setActiveTab] = useState(1)
-
-    const handleTab = (number) => {
-        setActiveTab(number)
-    }
-    return(
-        <section className={classes.price} id = 'BlockToScrollPrice'>
+export default function Pricing({ initialPlan = 0 }) {
+    const [plan, setPlan] = useState(plans[initialPlan]);
+    return (
+        <section className={styles.price} id="BlockToScrollPrice">
             <div className="g-container">
-                <TitleBlock title = {'Стоимость'}/>
-                <div className={classes.price__wrapper}>
-                    <div className={classes.price__wrapper__mobile}>
-                        <div className={classes.price__wrapper__mobile__tab}>
-                            <div 
-                                className={activeTab === 1 ? `${classes.price__wrapper__mobile__tab_one} ${classes.price__wrapper__mobile__tab_one_active}` : classes.price__wrapper__mobile__tab_one}
-                                onClick = {() => handleTab(1)}>
-                                Вокал для взрослых
-                            </div>
-                            <div 
-                                className={activeTab === 2 ? `${classes.price__wrapper__mobile__tab_one} ${classes.price__wrapper__mobile__tab_one_active}` : classes.price__wrapper__mobile__tab_one}
-                                onClick = {() => handleTab(2)}>
-                                Вокал для детей
-                            </div>
-                            <div 
-                                className={activeTab === 3 ? `${classes.price__wrapper__mobile__tab_one} ${classes.price__wrapper__mobile__tab_one_active}` : classes.price__wrapper__mobile__tab_one}
-                                onClick = {() => handleTab(3)}>
-                                Театр
-                            </div>
-                        </div>
-                        {
-                            activeTab === 1 
-                                ? 
-                                <div className={classes.price__wrapper__sign__adults}>
-                                    <p className={classes.price__wrapper__sign__adults_title}>Вокал для взрослых</p>
-                                    <p className={classes.price__wrapper__sign__adults_explaination}>- Постановка голоса;<br/>
-                                        - развитие певческого дыхания;<br/>
-                                        - раскрепощением голосового аппарата, тела;<br/>
-                                        - избавление от внутренних зажимов и комплексов;<br/>
-                                        - работа над дикцией и артикуляцией;<br/>
-                                        - чистота интонации;<br/>
-                                        - развитие музыкального слуха;<br/>
-                                        - разбор вокального произведения «песен» ;<br/>
-                                        - сценическая культура артиста;<br/>
-                                        <br/>
-                                        А так же подготовка вокальных номеров для праздников и событий.
-                                    </p>
-                                    <p className={classes.price__wrapper__sign__adults_firstLesson}>Пробное занятие - 60 злотых</p>
-                                    <div className={classes.price__wrapper__sign__adults__pricing}>
-                                        <div className={classes.price__wrapper__sign__adults__pricing__item}>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_priceLesson}>Разовое занятие</p>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_amountLesson}>
-                                                {/* 45 минут  - 65 злотых<br/> */}
-                                                50 минут - 90 злотых 
-                                            </p>
-                                        </div>
-                                        <div className={`${classes.price__wrapper__sign__adults__pricing__item} ${classes.price__wrapper__sign__adults__pricing__item__mobileHide}`}>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_priceLesson}>Абонемент</p>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_amountLesson}>
-                                                4 занятия  - 320 злотых <br/>
-                                                6 занятий - 450 злотых  <br/>
-                                                8 занятий - 560 злотых  <br/>
-                                            </p>
-                                        </div>
-                                        {/* <div className={classes.price__wrapper__sign__adults__pricing__item}>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_priceLesson}>Групповые занятия</p>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_amountLesson}>60 минут - 45 злотых</p>
-                                        </div> */}
-                                        <div className={classes.price__wrapper__sign__adults__pricing__item__mobile}>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_priceLesson}>Абонемент</p>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_amountLesson}>
-                                                4 занятия  - 320 злотых <br/>
-                                                6 занятий - 450 злотых  <br/>
-                                                8 занятий - 560 злотых  <br/>
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <p className={classes.price__wrapper__sign__adults_afterAll}>Длительность  50 минут</p>
-                                    <p className={classes.price__wrapper__sign__adults_afterAll}>Абонементы действуют 31 календарных дней - 4 и 6 занятий. <br/>1.5 месяца - 8 занятий</p>
-                                </div>
-                            :
 
-                            activeTab === 2
-
-                            ?
-                                <div className={classes.price__wrapper__sign__adults}>
-                                    <p className={classes.price__wrapper__sign__adults_title}>Вокал  для детей</p>
-                                    <p className={classes.price__wrapper__sign__adults_explaination}>
-                                        - Правильная постановка голоса и работа с дыханием в процессе пения;<br/>
-                                        - обретение четкой дикции и правильной артикуляции;<br/>
-                                        - устранение речевых дефектов;<br/>
-                                        - выработка индивидуального тембра.<br/>
-                                        - развитие красивого и сильного детского голоса;<br/>
-                                        - знакомство ребенка с музыкальной культурой.
-                                    </p>
-                                    <p className={`${classes.price__wrapper__sign__adults_firstLesson} ${classes.price__wrapper__sign__adults_firstLesson_topDistance}`}>Пробное занятие - 50 злотых</p>
-                                    <div className={classes.price__wrapper__sign__adults__pricing}>
-                                        <div className={classes.price__wrapper__sign__adults__pricing__item}>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_priceLesson}>Разовое занятие</p>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_amountLesson}>
-                                                45 минут  - 70 злотых<br/>
-                                                {/* 60 минут - 70 злотых  */}
-                                            </p>
-                                        </div>
-                                        <div className={`${classes.price__wrapper__sign__adults__pricing__item} ${classes.price__wrapper__sign__adults__pricing__item__mobileHide}`}>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_priceLesson}>Абонемент</p>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_amountLesson}>
-                                                4 занятия  - 260 злотых <br/>
-                                                6 занятий - 360 злотых  <br/>
-                                                8 занятий - 440 злотых  <br/>
-                                            </p>
-                                        </div>
-                                        {/* <div className={classes.price__wrapper__sign__adults__pricing__item}>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_priceLesson}>Групповые занятия</p>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_amountLesson}>60 минут - 40 злотых </p>
-                                        </div> */}
-                                        <div className={classes.price__wrapper__sign__adults__pricing__item__mobile}>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_priceLesson}>Абонемент</p>
-                                            <p className={classes.price__wrapper__sign__adults__pricing__item_amountLesson}>
-                                                4 занятия  - 260 злотых <br/>
-                                                6 занятий - 360 злотых  <br/>
-                                                8 занятий - 440 злотых  <br/>
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <p className={classes.price__wrapper__sign__adults_afterAll}>Длительность  45 минут</p>
-                                    <p className={classes.price__wrapper__sign__adults_afterAll}>Абонементы действуют 31 календарных дней - 4 и 6 занятий. <br/>1.5 месяца - 8 занятий </p>
-                                </div>
-                            :
-                            <div className={classes.price__wrapper__theater_mobile}>
-                                <p className={classes.price__wrapper__sign__adults_title}>Театр для детей</p>
-                                <div className={classes.price__wrapper__theater__wrapperProgram}>
-                                    <div className={classes.price__wrapper__theater__wrapperProgram_first}>
-                                        <p className={classes.price__wrapper__sign__adults_explaination_theater}>
-                                            - Развитие творческого потенциала ребёнка; <br />
-                                            - развитие фантазии и воображение;<br />
-                                            - развитие внимания и памяти;<br />
-                                            - умение  владеть собой и своими эмоциями;<br />
-                                            - избавление от страхов: не бояться сцены и зрителя; <br />
-                                            - умение выступать на публике;<br />
-                                            - работа над ритмом и пластикой 
-                                        </p>
-                                    </div>
-                                    <div className={classes.price__wrapper__theater__wrapperProgram_second}>
-                                        <p className={classes.price__wrapper__sign__adults_explaination_theater}>
-                                        - работа над дикцией и артикуляцией;<br />
-                                        - умение владеть своим голосом и телом;<br />
-                                        - развитие речи ( красиво, содержательно, выразительно, доходчиво складывать слова в предложения).<br />
-                                        - изучение  вокальных и танцевальных произволений <br />
-                                        - постановка спектакля 
-                                        </p>
-                                    </div>
-                                </div>
-                                <p className={classes.price__wrapper__sign__adults_descr}>
-                                    По окончанию ребята показывают спектакль и получают именные сертификаты. 
-                                </p>
-                                <p className={classes.price__wrapper__sign__adults_program}>Возрастная категория:</p>
-                                <div className={classes.price__wrapper__theater__category}>
-                                    <div className={classes.price__wrapper__theater__category__block}>
-                                        <p className={classes.price__wrapper__sign__adults_title}>5 - 11 лет </p>
-                                        {/* <p className={classes.price__wrapper__sign__adults_descr}>
-                                            Занятия два раза в неделю длительностью 60 минут<br/>
-                                            <br/>
-                                            Среда 19.00-20.00<br/><br/>
-                                            Суббота 18.00-19.00
-                                        </p> */}
-                                    </div>
-                            </div>
-                        </div>
-                        }
+                <div className={styles.panel}>
+                    <p className="label">Форматы занятий</p>
+                    <h2>Стоимость <em>уроков</em></h2>
+                    <div className={styles.switcher} role="group" aria-label="Формат занятий">
+                        {plans.map(item => (
+                            <button key={item.label} aria-pressed={plan === item} onClick={() => setPlan(item)}>
+                                {item.label}
+                            </button>
+                        ))}
                     </div>
+                    <div className={styles.content} aria-live="polite">
+                        {plan.duo && <p className={styles.note}>Вокал вдвоём · Все цены за человека</p>}
+                        {plan.trial && (
+                            <div className={styles.row}>
+                                <span>Пробное занятие<small>{plan.trialTime} минут</small></span>
+                                <strong>{plan.trial} zł</strong>
+                            </div>
+                        )}
+                        <div className={styles.row}>
+                            <span>Разовое занятие<small>{plan.minutes} минут</small></span>
+                            <strong>{plan.single} zł</strong>
+                        </div>
+                        <h3>Абонементы <span>по {plan.minutes} минут</span></h3>
+                        {plan.packs.map((total, index) => {
+                            const count = [4, 6, 8][index];
+                            return (
+                                <div className={styles.row} key={count}>
+                                    <span>{count} {count === 4 ? "занятия" : "занятий"}
+                                        <small>Срок действия — {count === 8 ? "1,5 месяца" : "1 месяц"}</small>
+                                    </span>
+                                    <span className={styles.amount}>
+                                        <strong>{total} zł</strong>
+                                        <small>{total / count} zł за занятие</small>
+                                    </span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                    <a className="action" href={signup}>Записаться на занятие <Arrow angle={-45}/></a>
                 </div>
             </div>
         </section>
-    )
+    );
 }
 
-export default Pricing

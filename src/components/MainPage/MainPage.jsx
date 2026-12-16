@@ -1,28 +1,14 @@
-import React from "react";
-import { Link } from "react-scroll";
-import classes from './MainPage.module.scss'
+import portrait from "../../img/galina.jpg";
+import { Arrow, signup } from "../Common";
 
-const MainPage = () => {
-    return(
-        <section className={classes.main}>
-            <div className="g-container">
-                <div className={classes.main__wrapper}>
-                    <h1 className={classes.main__wrapper_title}>Вокально-театральная студия <br className={classes.main__wrapper_title_br}/> в варшаве</h1>
-                    <h2 className={classes.main__wrapper_descr}>Окунись в мир творчества</h2>
-                    <button className={classes.main__wrapper_button}>
-                        <Link
-                                to="BlockToScrollMakeAnAppoitment"
-                                spy={true}
-                                smooth={true}
-                                offset={-70}
-                                duration={500}>
-                                Записаться на первое занятие
-                            </Link>
-                    </button>
-                </div>
-            </div>
-        </section>
-    )
+export default function MainPage() {
+    return <section className="hero" id="top">
+        <img src={portrait} alt="Галина, преподаватель вокала Romani" width="853" height="1280"/>
+        <div className="wrap hero-copy">
+            <h1>Вокальная студия<br/><em>в Варшаве</em></h1>
+            <p className="lead">Учитесь петь любимые песни, слышать свой голос и уверенно выступать. Для взрослых и детей от 5 лет.</p>
+            <a className="action" href={signup}>Записаться на пробное занятие <Arrow angle={-45}/></a>
+        </div>
+        <a className="down" href="#BlockToScrollAboutStudio" aria-label="Перейти к разделу о студии"><Arrow angle={90}/></a>
+    </section>;
 }
-
-export default MainPage

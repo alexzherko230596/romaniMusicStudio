@@ -1,5 +1,171 @@
-.App{
-  width: 100%;
-  flex-direction: column;
-  overflow: hidden;
+.mast, .hero, footer, .booking {
+    --accent: #ffb6b8;
+    color: #fff8f4;
+    background: #180f15;
 }
+.mast { position: sticky; top: 0; z-index: 1200; border-bottom: 1px solid #ffffff20; }
+.bar, footer .wrap { display: flex; align-items: center; justify-content: space-between; }
+.bar { height: 80px; }
+.brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: .22em;
+    font: 700 32px/1 "Manrope Variable", sans-serif;
+    letter-spacing: -.055em;
+}
+.brand img { width: 1.13em; height: auto; }
+.bar nav,footer nav { display: flex; gap: clamp(16px,2vw,34px); font-size: 14px; font-weight: 600; }
+nav a:hover, .mail:hover { color: var(--accent, #913b51); text-decoration: underline; text-underline-offset: 6px; }
+.toggle { display: none; }
+.outline { border: 1px solid #ffb6b889; padding: 10px 21px; font-size: 14px; }
+.outline:hover { background: #ffffff14; }
+.hero {
+    isolation: isolate;
+    position: relative;
+    min-height: clamp(640px, 85svh, 920px);
+    display: grid;
+    align-items: center;
+    background: #100e11;
+    overflow: hidden;
+    > img { position: absolute; right: 0; top: 0; width: 52%; height: 100%; object-fit: cover; object-position: center 21%; z-index: -2; }
+    &::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #28111d 0%, #21101bec 31%, #160e16 46%, transparent 67%), linear-gradient(0deg,#160d16a1,transparent 34%); z-index: -1; }
+    h1 { font-size: clamp(54px, 6.08vw, 100px); font-weight: 550; letter-spacing: -.052em; line-height: 1.06; }
+    em { font-size: 1.32em; }
+    .lead { max-width: min(490px, 45%); color: #e6d9db; font-size: clamp(17px,1.42vw,21px); margin: 32px 0 38px; }
+}
+.hero-copy { padding: 70px 0 94px; }
+.down,.pager button { border: 1px solid #fff5; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+.down { position: absolute; bottom: 30px; right: 6.5%; }
+.down:hover { background: #ffffff22; }
+.photos { position: relative; padding: 0 20% 12% 0; }
+.photos img { width: 100%; border-radius: 180px 180px 16px 16px; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid #cea778; }
+.photos img + img { position: absolute; bottom: 0; right: 0; width: 46%; border-radius: 16px; box-shadow: 0 0 0 7px #faf6f2; }
+.features { list-style: none; padding: 0; margin: 26px 0; }
+.features li { border-top: 1px solid #38252d26; padding: 14px 0; font-size: 15px; color: #67575c; }
+.features b { display: block; font-size: 18px; color: #281e24; margin-bottom: 3px; }
+.teacher { background: #f0e5e0; }
+.teacher img { width: 100%; max-height: 610px; object-fit: cover; object-position: center 18%; border-radius: 24px; }
+.teacher p + p { margin-top: 16px; }
+.stats { display: flex; gap: 12%; margin: 28px 0 34px; font-size: 14px; }
+.stats b { display: block; font-size: 44px; line-height: 1.2; color: #913b51; letter-spacing: -.05em; }
+.reviews { background: #f0e5e0; }
+.reviews .wrap { max-width: 930px; }
+figure { margin-top: 38px; padding: clamp(22px,4vw,54px); background: #fffaf6; border-radius: 24px; }
+blockquote { font-size: clamp(17px,1.45vw,22px); line-height: 1.65; overflow-wrap: anywhere; }
+figcaption,figcaption a,.pager { display: flex; align-items: center; gap: 14px; }
+figcaption { margin-top: 30px; justify-content: space-between; flex-wrap: wrap; }
+figcaption img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
+figcaption a { font-weight: 700; }
+.pager { font-size: 14px; font-variant-numeric: tabular-nums; }
+.pager button { border-color: #913b5144; }
+.pager button:hover { background: #f0e5e0; }
+.booking { background: #301520; }
+.booking .wrap { text-align: center; }
+.booking .label { justify-content: center; }
+.booking .label::after { content: ""; height: 1px; width: 36px; background: currentColor; }
+.booking form { display: grid; gap: 20px; max-width: 680px; margin: auto; }
+.booking form label { text-align: left; }
+@media (min-width: 680px) {
+    .booking form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .booking form p, .booking button { grid-column: 1 / -1; }
+    .booking button { justify-self: center; margin-top: 8px; }
+}
+.booking label { font-size: 14px; font-weight: 650; }
+.booking input { display: block; width: 100%; border: 1px solid #ffffff42; background: #ffffff09; border-radius: 12px; margin-top: 7px; padding: 15px; font-size: 16px; }
+.booking input::placeholder { color: #c3adb5; }
+.booking form p,.mail { color: #ead9df; }
+.mail { display: inline-block; font-size: 15px; margin-top: 22px; text-decoration: underline; text-underline-offset: 5px; }
+.address address { font-style: normal; }
+.contact-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-weight: 650;
+    padding: 18px 0;
+    border-bottom: 1px solid #30152024;
+    > svg {
+        width: 44px;
+        height: 44px;
+        flex: none;
+        padding: 10px;
+        border-radius: 50%;
+        background: #f2e3e3;
+        stroke: #913b51;
+        stroke-width: 1.7;
+        fill: none;
+    }
+    strong { font-size: clamp(18px, 1.6vw, 23px); letter-spacing: -.025em; }
+    p { font-size: 15px; color: #705962; font-weight: 500; }
+}
+.address h2 { margin-bottom: 12px; }
+.address div.contact-row { align-items: flex-start; }
+.route { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: #913b51; margin-top: 12px; }
+.route:hover, a.contact-row:hover { color: #913b51; text-decoration: underline; }
+.socials {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 26px;
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 13px 0;
+        border: 1px solid #3015201c;
+        border-radius: 15px;
+        background: #fff;
+        &:hover { border-color: #913b5180; box-shadow: 0 5px 16px #3015200d; }
+    }
+    svg { width: 27px; height: 27px; }
+}
+@media (min-width: 801px) and (max-width: 1100px), (max-width: 480px) {
+    .socials a { flex-direction: column; font-size: 12px; }
+}
+@media (max-width: 420px) {
+    .contact-row { gap: 9px; font-size: 14px; }
+    .contact-row > svg { width: 34px; height: 34px; padding: 7px; }
+    .socials { gap: 6px; }
+}
+.location { height: 390px; border-radius: 24px; overflow: hidden; background: #f0e5e0; }
+.leaflet-container { height: 100%; }
+footer { padding: 50px 0 30px; }
+footer small { margin-top: 32px; border-top: 1px solid #ffffff24; padding-top: 20px; color: #d7c6ce; }
+@media(max-width: 1100px) {
+    .toggle { display: grid; place-items: center; width: 42px; height: 44px; order: 3; }
+    .outline { margin-left: auto; margin-right: 16px; }
+    .bar nav { display: none; position: absolute; inset: 100% 0 auto; padding: 20px 6%; background: #180f15; max-height: calc(100dvh - 80px); overflow: auto; }
+    .bar nav[data-open=true] { display: grid; gap: 0; }
+    .bar nav a { padding: 12px 0; }
+    footer nav { flex-wrap: wrap; justify-content: center; }
+}
+@media(max-width: 800px) {
+    .bar { height: 68px; }
+    .brand { font-size: 26px; }
+    .outline { padding: 9px 13px; font-size: 13px; margin-right: 4px; gap: 5px; }
+    .outline svg { display: none; }
+    .hero {
+        min-height: max(680px, 89svh);
+        align-items: end;
+        > img { width: 100%; height: 82%; object-position: center 14%; }
+        &::before { background: linear-gradient(0deg, #21101a 20%, #21101af2 34%, #160b1480 54%, transparent 78%); }
+        h1 { font-size: clamp(32px, 9.4vw, 63px); }
+        .lead { max-width: 450px; margin: 20px 0 24px; font-size: 16px; }
+    }
+    .hero-copy { padding: 310px 0 42px; }
+    .down { display: none; }
+    .photos { max-width: 440px; margin: auto; }
+    .location { height: 310px; }
+    footer .wrap { flex-wrap: wrap; gap: 26px; }
+    footer nav { width: 100%; order: 3; justify-content: start; }
+}
+@media(max-width: 370px) {
+    .hero .action { font-size: 13px; padding-inline: 12px; }
+    .hero .label { font-size: 9px; }
+    .toggle { width: 32px; }
+    .outline { padding-inline: 10px; }
+}
+
